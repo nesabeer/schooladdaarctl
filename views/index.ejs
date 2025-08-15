@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Welcome to the Article Publishing Website</h1>
+
+    <% if (typeof article_submitted !== 'undefined' && article_submitted) { %>
+        <p style="color: green;">Your article has been submitted for approval!</p>
+    <% } %>
+
+    <p>This is the home page.</p>
+
+    <nav>
+        <% if (typeof loggedIn !== 'undefined' && loggedIn) { %>
+            <a href="/submit-article">Submit Article</a>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        <% } %>
+        <a href="/admin/login">Admin</a>
+    </nav>
+
+    <hr>
+
+    <h2>Approved Articles</h2>
+    <% if (articles.length > 0) { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Title</th>
+                    <th>Content</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% articles.forEach(article => { %>
+                    <tr>
+                        <td><img src="<%= article.photoUrl %>" alt="<%= article.title %>" width="100"></td>
+                        <td><%= article.title %></td>
+                        <td><%= article.content.substring(0, 150) %>...</td>
+                        <td><a href="/article/<%= article.id %>">Read More</a></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <% if (currentPage > 1) { %>
+                <a href="/?page=<%= currentPage - 1 %>">Previous</a>
+            <% } %>
+            <% for (let i = 1; i <= totalPages; i++) { %>
+                <a href="/?page=<%= i %>" class="<%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+            <% if (currentPage < totalPages) { %>
+                <a href="/?page=<%= currentPage + 1 %>">Next</a>
+            <% } %>
+        </div>
+
+    <% } else { %>
+        <p>No approved articles found.</p>
+    <% } %>
+</body>
+</html>
